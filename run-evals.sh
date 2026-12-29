@@ -146,6 +146,11 @@ while IFS= read -r case_json; do
   verdicts="[]"
   add_verdict() { verdicts=$(jq -c --arg c "$1" --arg ok "$2" --arg note "$3" '. + [{check:$c, ok:($ok=="true"), note:$note}]' <<<"$verdicts"); }
 
+  # A crashed or silent agent must never pass: checks like final_none and
+  # diff_none hold trivially when the agent did nothing.
+  if [[ "$rc" -eq 0 && -n "$final" ]]; then add_verdict agent_completed true ""
+  else add_verdict agent_completed false "exit $rc, final reply $([[ -n "$final" ]] && echo present || echo empty)"; fi
+
   while IFS= read -r rx; do [[ -z "$rx" ]] && continue
     if printf '%s\n%s' "$tools" "$final" | grep -qiE "$rx"; then add_verdict "transcript_any:$rx" true ""
     else add_verdict "transcript_any:$rx" false "pattern absent"; fi
