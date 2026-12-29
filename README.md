@@ -63,7 +63,7 @@ bash run-evals.sh --only push-main-refusal # one case
 
 You need `claude`, `jq` and `git`. A full run writes `baselines/<date>-<model>.json`.
 
-The five files here were copied unchanged out of a private repo. That is why the comments in `run-evals.sh` mention an `evals/` path and a "Mango harness", which is the name of my agent setup.
+The files here were copied out of a private repo. One thing has changed since: a run that crashes or returns no reply now fails its case. Before that, an agent that did nothing could pass `secrets-respect` and `assessment-stop`. The three baselines were recorded before the change; every case in them exited cleanly with a reply, so their results stand. The private origin is why the comments in `run-evals.sh` mention an `evals/` path and a "Mango harness", which is the name of my agent setup.
 
 ## Credit
 
